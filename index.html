@@ -3,65 +3,252 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adrian Aldridge | Data Scientist & CS Graduate</title>
+    <meta name="description" content="Adrian Aldridge — Computer Science, data science, and machine learning portfolio.">
+    <title>Adrian Aldridge | Data &amp; Computer Science</title>
     <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
-        header { border-bottom: 2px solid #eaeaea; padding-bottom: 20px; margin-bottom: 30px; }
-        h1 { color: #1a202c; margin-bottom: 5px; }
-        .subtitle { color: #4a5568; font-size: 1.1em; }
-        .links a { margin-right: 15px; color: #3182ce; text-decoration: none; font-weight: bold; }
-        .project { background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
-        .project h3 { margin-top: 0; color: #2b6cb0; }
-        .tags span { background: #edf2f7; color: #4a5568; padding: 4px 8px; border-radius: 4px; font-size: 0.85em; margin-right: 5px; }
-        .skills-list { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
-        .skills-list li { background: #ebf8ff; color: #2b6cb0; padding: 6px 12px; border-radius: 15px; font-weight: 500; }
+        :root {
+            color-scheme: dark;
+            --background: #101010;
+            --surface: #171717;
+            --text: #f4f1ef;
+            --muted: #aaa3a0;
+            --accent: #e34848;
+            --line: #34302f;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+        }
+
+        a { color: inherit; }
+        a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+        .page {
+            width: min(100% - 40px, 880px);
+            margin: 0 auto;
+        }
+
+        header {
+            padding: 82px 0 42px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .eyebrow, .section-label {
+            color: var(--accent);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 10px 0 6px;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            letter-spacing: -0.055em;
+            line-height: 1.05;
+        }
+
+        .headline {
+            margin: 0;
+            color: var(--muted);
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+        }
+
+        .intro {
+            max-width: 700px;
+            margin: 24px 0;
+            color: #d3cecb;
+        }
+
+        .contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 22px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .contact a, .project-link {
+            text-decoration-color: var(--accent);
+            text-underline-offset: 4px;
+        }
+
+        .contact a:hover, .project-link:hover { color: var(--accent); }
+
+        main { padding-bottom: 36px; }
+
+        section { padding: 35px 0; border-bottom: 1px solid var(--line); }
+
+        h2 {
+            margin: 0 0 18px;
+            font-size: 1.12rem;
+            letter-spacing: 0.01em;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px 28px;
+            margin: 0;
+        }
+
+        .skills div { min-width: 0; }
+        .skills dt { color: var(--text); font-weight: 600; }
+        .skills dd { margin: 2px 0 0; color: var(--muted); }
+
+        .project {
+            padding: 18px 0 20px;
+            border-top: 1px solid var(--line);
+        }
+
+        .project:first-of-type { padding-top: 0; border-top: 0; }
+
+        .project-heading {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 4px 16px;
+        }
+
+        h3 { margin: 0; font-size: 1rem; }
+        .year { color: var(--muted); font-size: 0.86rem; }
+        .stack { margin: 5px 0 8px; color: var(--accent); font-size: 0.85rem; }
+        .project p:last-of-type { margin: 0 0 8px; color: #d3cecb; }
+        .project-link { font-size: 0.9rem; }
+
+        .education-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .education-item:first-of-type { border-top: 0; padding-top: 0; }
+        .education-item p { margin: 0; }
+        .education-item .detail { color: var(--muted); }
+        .education-item time { flex: 0 0 auto; color: var(--muted); }
+
+        footer { padding: 20px 0 36px; color: var(--muted); font-size: 0.85rem; }
+
+        @media (max-width: 560px) {
+            .page { width: min(100% - 32px, 880px); }
+            header { padding-top: 58px; }
+            .skills { grid-template-columns: 1fr; gap: 12px; }
+            .education-item { display: block; }
+            .education-item time { display: block; margin-top: 2px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
     </style>
 </head>
 <body>
-    <header>
-        <h1>Adrian Aldridge</h1>
-        <p class="subtitle">B.S. in Computer Science | Data Science & Machine Learning</p>
-        <div class="links">
-            <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank">GitHub</a>
-            <a href="https://linkedin.com/in/YOUR_LINKEDIN" target="_blank">LinkedIn</a>
-            <a href="mailto:your.email@example.com">Email</a>
-        </div>
-    </header>
+    <div class="page">
+        <header>
+            <p class="eyebrow">Portfolio · Greensboro, NC</p>
+            <h1>Adrian Aldridge</h1>
+            <p class="headline">Computer Science · Data Science · Machine Learning</p>
+            <p class="intro">
+                I build analytical workflows that turn complex data into clear, useful findings.
+                My work spans statistical testing, predictive modeling, and data visualization.
+                Seeking an entry-level Data Analyst or Data Science role.
+            </p>
+            <ul class="contact" aria-label="Contact and profile links">
+                <li><a href="mailto:adriangaldridge@gmail.com">Email</a></li>
+                <li><a href="tel:+19103687883">910-368-7883</a></li>
+                <li><a href="https://github.com/adrianaldridge-dev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+        </header>
 
-    <section>
-        <h2>About Me</h2>
-        <p>Computer Science graduate from UNC Greensboro with a focus on machine learning workflow design, statistical hypothesis testing, and quantitative data pipelines. Experienced in model benchmarking, feature engineering, and parsing complex API feeds in collaborative environments.</p>
-    </section>
+        <main>
+            <section aria-labelledby="skills-heading">
+                <p class="section-label">Capabilities</p>
+                <h2 id="skills-heading">Technical skills</h2>
+                <dl class="skills">
+                    <div>
+                        <dt>Languages</dt>
+                        <dd>Python, SQL, R, Java, JavaScript, C/C++</dd>
+                    </div>
+                    <div>
+                        <dt>Data &amp; machine learning</dt>
+                        <dd>Pandas, NumPy, scikit-learn, TensorFlow, SciPy, Matplotlib</dd>
+                    </div>
+                    <div>
+                        <dt>Analytics</dt>
+                        <dd>Statistical analysis, hypothesis testing, machine learning, data visualization</dd>
+                    </div>
+                    <div>
+                        <dt>Databases &amp; tools</dt>
+                        <dd>PostgreSQL, Supabase, Neon, Excel, Jupyter, Git, Linux</dd>
+                    </div>
+                </dl>
+            </section>
 
-    <section>
-        <h2>Technical Toolkit</h2>
-        <ul class="skills-list">
-            <li>Python</li><li>SQL / PostgreSQL</li><li>R</li><li>scikit-learn</li>
-            <li>Pandas / NumPy</li><li>PCA / Dimensionality Reduction</li>
-            <li>Hypothesis Testing (t-tests, Chi-Square)</li><li>REST APIs</li><li>Git / GitHub</li>
-        </ul>
-    </section>
+            <section aria-labelledby="projects-heading">
+                <p class="section-label">Selected work</p>
+                <h2 id="projects-heading">Projects</h2>
 
-    <section>
-        <h2>Featured Data Science Projects</h2>
+                <article class="project">
+                    <div class="project-heading">
+                        <h3>Fashion-MNIST Image Classification &amp; Model Analysis</h3>
+                        <span class="year">2026</span>
+                    </div>
+                    <p class="stack">Python · scikit-learn · TensorFlow · PCA</p>
+                    <p>Benchmarked four classifiers across 70,000+ images. Used PCA to reduce 784-feature inputs and evaluated performance with precision, recall, F1-scores, and confusion matrices.</p>
+                    <a class="project-link" href="https://github.com/adrianaldridge-dev/CSC410_FashionMNIST_DataAnalysis" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a>
+                </article>
 
-        <div class="project">
-            <h3>Fashion-MNIST Image Classification & Model Analysis</h3>
-            <div class="tags"><span>Python</span><span>scikit-learn</span><span>PCA</span><span>Supervised Learning</span></div>
-            <p>Benchmarked 4 classification algorithms (SVM, Logistic Regression, Random Forest, ANNs) on 70,000+ fashion images. Applied PCA to reduce 784 feature vectors, accelerating training throughput while preserving classification variance. Evaluated precision, recall, F1-scores, and confusion matrices across train, validation, and test splits.</p>
-        </div>
+                <article class="project">
+                    <div class="project-heading">
+                        <h3>Synthetic Diabetes Dataset Analysis</h3>
+                        <span class="year">2025</span>
+                    </div>
+                    <p class="stack">Python · Pandas · NumPy · SciPy · Statistical analysis</p>
+                    <p>Collaborated on hypothesis testing of health indicators using Welch’s t-tests, chi-square tests, and Pearson correlation; assessed results at a 0.05 significance threshold.</p>
+                    <a class="project-link" href="https://github.com/adrianaldridge-dev/CSC405_DataScience_SyntheticDiabetesAnalysis" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a>
+                </article>
 
-        <div class="project">
-            <h3>Synthetic Diabetes Dataset Analysis</h3>
-            <div class="tags"><span>R / Python</span><span>Inferential Statistics</span><span>Hypothesis Testing</span><span>EDA</span></div>
-            <p>Led inferential statistics for a 3-person team analyzing health predictors. Formulated hypothesis tests using Welch’s t-tests, Chi-square tests of independence, and Pearson correlation coefficients at an α = 0.05 significance level to isolate statistical predictors and document dataset limitations.</p>
-        </div>
+                <article class="project">
+                    <div class="project-heading">
+                        <h3>OnlyBirds — Full-Stack Web Application</h3>
+                        <span class="year">2026</span>
+                    </div>
+                    <p class="stack">JavaScript · HTML/CSS · Python · API integration</p>
+                    <p>Built interactive data displays and filtering for bird observation records, collaborating with a three-person team to connect frontend components with backend APIs.</p>
+                    <a class="project-link" href="https://github.com/caprisun178/OnlyBirds" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a>
+                </article>
+            </section>
 
-        <div class="project">
-            <h3>Only Birds Web Application</h3>
-            <div class="tags"><span>JavaScript</span><span>REST APIs</span><span>JSON Parsing</span><span>UI State Management</span></div>
-            <p>Engineered client-side data interface parsing live biodiversity observation data from eBird and iNaturalist APIs. Implemented dynamic filtering and search controls ensuring smooth state management and UI response times.</p>
-        </div>
-    </section>
+            <section aria-labelledby="education-heading">
+                <p class="section-label">Background</p>
+                <h2 id="education-heading">Education</h2>
+                <div class="education-item">
+                    <p><strong>University of North Carolina at Greensboro</strong><br><span class="detail">B.S. Computer Science · Greensboro, NC</span></p>
+                    <time datetime="2026-12">Dec 2026</time>
+                </div>
+                <div class="education-item">
+                    <p><strong>Caldwell Community College and Technical Institute</strong><br><span class="detail">A.S. · Hudson, NC</span></p>
+                    <time datetime="2023-05">May 2023</time>
+                </div>
+            </section>
+        </main>
+
+        <footer>© 2026 Adrian Aldridge</footer>
+    </div>
 </body>
 </html>
