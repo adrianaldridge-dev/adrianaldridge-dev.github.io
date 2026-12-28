@@ -123,7 +123,9 @@
             gap: 4px 16px;
         }
 
-        h3 { margin: 0; font-size: 1rem; }
+        .project-group + .project-group { margin-top: 24px; }
+        .project-group > h3 { margin: 0 0 10px; font-size: 1rem; }
+        .project-heading h4 { margin: 0; font-size: 1rem; }
         .year { color: var(--muted); font-size: 0.86rem; }
         .stack { margin: 5px 0 8px; color: var(--accent); font-size: 0.85rem; }
         .project p:last-of-type { margin: 0 0 8px; color: #d3cecb; }
@@ -165,6 +167,7 @@
             <p class="headline">Computer Science · Data Science · Machine Learning</p>
             <p class="intro">
                 I build analytical workflows that turn complex data into clear, useful findings.
+                Driven by a passion for evidence-based reform, ethical data practices and social impact. 
                 My work spans statistical testing, predictive modeling, and data visualization.
                 Seeking an entry-level Data Analyst or Data Science role.
             </p>
@@ -172,6 +175,7 @@
                 <li><a href="mailto:adriangaldridge@gmail.com">Email</a></li>
                 <li><a href="tel:+19103687883">910-368-7883</a></li>
                 <li><a href="https://github.com/adrianaldridge-dev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/adrian-aldridge-53108319a/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             </ul>
         </header>
 
@@ -203,75 +207,83 @@
                 <p class="section-label">Selected work</p>
                 <h2 id="projects-heading">Projects</h2>
 
-                <article class="project">
-                    <div class="project-heading">
-                        <h3>Fashion-MNIST Image Classification &amp; Model Analysis</h3>
-                        <span class="year">2026</span>
-                    </div>
-                    <p class="stack">Python · scikit-learn · TensorFlow · PCA</p>
-                    <p>Benchmarked four classifiers across 70,000+ images. Used PCA to reduce 784-feature inputs and evaluated performance with precision, recall, F1-scores, and confusion matrices.</p>
-                    <a class="project-link" href="https://github.com/adrianaldridge-dev/CSC410_FashionMNIST_DataAnalysis" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a>
-                </article>
+                <div class="project-group">
+                    <h3>Featured Data Analytics &amp; Machine Learning Projects</h3>
 
-                <article class="project">
-                    <div class="project-heading">
-                        <h3>Synthetic Diabetes Dataset Analysis</h3>
-                        <span class="year">2025</span>
-                    </div>
-                    <p class="stack">Python · Pandas · NumPy · SciPy · Statistical analysis</p>
-                    <p>Collaborated on hypothesis testing of health indicators using Welch’s t-tests, chi-square tests, and Pearson correlation; assessed results at a 0.05 significance threshold.</p>
-                    <a class="project-link" href="https://github.com/adrianaldridge-dev/CSC405_DataScience_SyntheticDiabetesAnalysis" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a>
-                </article>
+                    <article class="project">
+                        <div class="project-heading">
+                            <h4>Fashion-MNIST Image Classification &amp; Model Analysis</h4>
+                            <span class="year">2026</span>
+                        </div>
+                        <p class="stack">Python · scikit-learn · TensorFlow · PCA</p>
+                        <p>Benchmarked four classifiers across 70,000+ images. Used PCA to reduce 784-feature inputs and evaluated performance with precision, recall, F1-scores, and confusion matrices.</p>
+                        <a class="project-link" href="https://github.com/adrianaldridge-dev/CSC410_FashionMNIST_DataAnalysis" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a>
+                    </article>
 
-                <article class="project">
-                    <div class="project-heading">
-                        <h3>OnlyBirds — Full-Stack Web Application</h3>
-                        <span class="year">2026</span>
-                    </div>
-                    <p class="stack">JavaScript · HTML/CSS · Python · API integration</p>
-                    <p>Built interactive data displays and filtering for bird observation records, collaborating with a three-person team to connect frontend components with backend APIs.</p>
-                    <a class="project-link" href="https://github.com/caprisun178/OnlyBirds" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a>
-                </article>
+                    <article class="project">
+                        <div class="project-heading">
+                            <h4>Synthetic Diabetes Dataset Analysis</h4>
+                            <span class="year">2025</span>
+                        </div>
+                        <p class="stack">Python · Pandas · NumPy · SciPy · Statistical analysis</p>
+                        <p>Collaborated on hypothesis testing of health indicators using Welch’s t-tests, chi-square tests, and Pearson correlation; assessed results at a 0.05 significance threshold.</p>
+                        <a class="project-link" href="https://github.com/adrianaldridge-dev/CSC405_DataScience_SyntheticDiabetesAnalysis" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a>
+                    </article>
 
-                <article class="project">
-                    <div class="project-heading">
-                        <h3>Operating Systems Coursework Projects</h3>
-                        <span class="year">2026</span>
-                    </div>
-                    <p class="stack">C · Python · Linux · Make · Shell</p>
-                    <p>Implemented Linux kernel modules, a Unix-style shell, threaded simulations, and a CPU scheduling simulator covering FCFS, round robin, and multilevel feedback queues.</p>
-                    <a class="project-link" href="https://github.com/adrianaldridge-dev/CSC462_All_Projects" target="_blank" rel="noopener noreferrer">View projects on GitHub ↗</a>
-                </article>
+                    <article class="project">
+                        <div class="project-heading">
+                            <h4>OnlyBirds — Bird Data Integration</h4>
+                            <span class="year">2026</span>
+                        </div>
+                        <p class="stack">JavaScript · HTML/CSS · Python · API integration</p>
+                        <p>Built interactive data displays and filtering for bird observation records, collaborating with a three-person team to connect frontend components with backend APIs.</p>
+                        <a class="project-link" href="https://github.com/caprisun178/OnlyBirds" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a>
+                    </article>
+                </div>
 
-                <article class="project">
-                    <div class="project-heading">
-                        <h3>Spartan Thrift — Campus Clothing Marketplace</h3>
-                        <span class="year">2025</span>
-                    </div>
-                    <p class="stack">Java · Spring Boot · PostgreSQL · HTML/CSS · JavaScript</p>
-                    <p>Collaborated on a campus marketplace for buying and selling clothing, with customer profiles, shopping carts, favorites, checkout, seller listings, order statistics, and review interactions.</p>
-                    <a class="project-link" href="https://github.com/adrianaldridge-dev/CSC340Workspace" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a>
-                </article>
+                <div class="project-group">
+                    <h3>Software Engineering &amp; CS Fundamentals</h3>
 
-                <article class="project">
-                    <div class="project-heading">
-                        <h3>Cat API — RESTful CRUD Service</h3>
-                        <span class="year">2025</span>
-                    </div>
-                    <p class="stack">Java · Spring Boot · JPA · PostgreSQL</p>
-                    <p>Developed a REST API for managing cat records, with create, read, update, and delete operations plus search and filter endpoints backed by PostgreSQL.</p>
-                    <a class="project-link" href="https://github.com/adrianaldridge-dev/CSC350_Assignment3_CRUDAPI" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a>
-                </article>
+                    <article class="project">
+                        <div class="project-heading">
+                            <h4>Spartan Thrift — Campus Clothing Marketplace</h4>
+                            <span class="year">2025</span>
+                        </div>
+                        <p class="stack">Java · Spring Boot · PostgreSQL · HTML/CSS · JavaScript</p>
+                        <p>Collaborated on a campus marketplace for buying and selling clothing, with customer profiles, shopping carts, favorites, checkout, seller listings, order statistics, and review interactions.</p>
+                        <a class="project-link" href="https://github.com/adrianaldridge-dev/CSC340Workspace" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a>
+                    </article>
 
-                <article class="project">
-                    <div class="project-heading">
-                        <h3>Computer Recommendation Expert System</h3>
-                        <span class="year">2025</span>
-                    </div>
-                    <p class="stack">Python · Rule-based inference · JSON · Unit testing</p>
-                    <p>Built a forward-chaining expert system that recommends computers from user requirements using a JSON knowledge base, with tests for individual rules and combined recommendations.</p>
-                    <a class="project-link" href="https://github.com/adrianaldridge-dev/CSC429_Assignment4_ExpertSystem" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a>
-                </article>
+                    <article class="project">
+                        <div class="project-heading">
+                            <h4>Cat API — RESTful CRUD Service</h4>
+                            <span class="year">2025</span>
+                        </div>
+                        <p class="stack">Java · Spring Boot · JPA · PostgreSQL</p>
+                        <p>Developed a REST API for managing cat records, with create, read, update, and delete operations plus search and filter endpoints backed by PostgreSQL.</p>
+                        <a class="project-link" href="https://github.com/adrianaldridge-dev/CSC350_Assignment3_CRUDAPI" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a>
+                    </article>
+
+                    <article class="project">
+                        <div class="project-heading">
+                            <h4>Operating Systems Coursework Projects</h4>
+                            <span class="year">2026</span>
+                        </div>
+                        <p class="stack">C · Python · Linux · Make · Shell</p>
+                        <p>Implemented Linux kernel modules, a Unix-style shell, threaded simulations, and a CPU scheduling simulator covering FCFS, round robin, and multilevel feedback queues.</p>
+                        <a class="project-link" href="https://github.com/adrianaldridge-dev/CSC462_All_Projects" target="_blank" rel="noopener noreferrer">View projects on GitHub ↗</a>
+                    </article>
+
+                    <article class="project">
+                        <div class="project-heading">
+                            <h4>Computer Recommendation Expert System</h4>
+                            <span class="year">2025</span>
+                        </div>
+                        <p class="stack">Python · Rule-based inference · JSON · Unit testing</p>
+                        <p>Built a forward-chaining expert system that recommends computers from user requirements using a JSON knowledge base, with tests for individual rules and combined recommendations.</p>
+                        <a class="project-link" href="https://github.com/adrianaldridge-dev/CSC429_Assignment4_ExpertSystem" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a>
+                    </article>
+                </div>
             </section>
 
             <section aria-labelledby="education-heading">
