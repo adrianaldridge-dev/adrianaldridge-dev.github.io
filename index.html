@@ -123,9 +123,20 @@
             gap: 4px 16px;
         }
 
-        .project-group + .project-group { margin-top: 24px; }
-        .project-group > h3 { margin: 0 0 10px; font-size: 1rem; }
-        .project-heading h4 { margin: 0; font-size: 1rem; }
+        .project-group + .project-group {
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
+        }
+        .project-group > h3 {
+            margin: 0 0 10px;
+            color: var(--accent);
+            font-size: 0.76rem;
+            letter-spacing: 0.1em;
+            line-height: 1.5;
+            text-transform: uppercase;
+        }
+        .project-heading h4 { margin: 0; font-size: 1.08rem; line-height: 1.35; }
         .year { color: var(--muted); font-size: 0.86rem; }
         .stack { margin: 5px 0 8px; color: var(--accent); font-size: 0.85rem; }
         .project p:last-of-type { margin: 0 0 8px; color: #d3cecb; }
@@ -208,7 +219,7 @@
                 <h2 id="projects-heading">Projects</h2>
 
                 <div class="project-group">
-                    <h3>Featured Data Analytics &amp; Machine Learning Projects</h3>
+                    <h3>Data Analytics &amp; Machine Learning</h3>
 
                     <article class="project">
                         <div class="project-heading">
